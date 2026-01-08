@@ -9,10 +9,33 @@ class MainApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const MaterialApp(
+    return MaterialApp(
+      theme: ThemeData(
+        appBarTheme: const AppBarTheme(
+          backgroundColor: Color.fromARGB(255, 115, 63, 255),
+          foregroundColor: Colors.white,
+        ),
+      ),
       home: Scaffold(
+        appBar: AppBar(
+          title: const Text('Basic Widgets'),
+        ),
         body: Center(
-          child: Text('Hello World!'),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: const [
+              Image(
+                image:AssetImage("assets/images/ass1.gif"),
+                width: 200,
+              ),
+              SizedBox(height: 16),
+              Text('Hello World!'),
+            ],
+          ),
+        ),
+        floatingActionButton: FloatingActionButton(
+          onPressed: null,
+          child: Text('Click'),
         ),
       ),
     );
